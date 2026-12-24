@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How a fault becomes visible",
+    "output": "docs/interactive/signals.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "a0",
+      "type": "external",
+      "label": "Flow, pressure",
+      "sublabel": "each rack",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "b0",
+      "type": "backend",
+      "label": "Normal flow",
+      "sublabel": "at this pressure",
+      "pos": [
+        290,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "c0",
+      "type": "database",
+      "label": "Resistance",
+      "sublabel": "rack, filter",
+      "pos": [
+        540,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "f0",
+      "type": "security",
+      "label": "Blocked, filter",
+      "sublabel": "fault found",
+      "pos": [
+        1060,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "a1",
+      "type": "external",
+      "label": "Heat, flow",
+      "sublabel": "each rack",
+      "pos": [
+        40,
+        230
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "b1",
+      "type": "backend",
+      "label": "Kalman filter",
+      "sublabel": "three sources",
+      "pos": [
+        290,
+        230
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "database",
+      "label": "Sensor error",
+      "sublabel": "and how sure",
+      "pos": [
+        540,
+        230
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "f1",
+      "type": "security",
+      "label": "Thermometer",
+      "sublabel": "fault found",
+      "pos": [
+        1060,
+        230
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "external",
+      "label": "Exchanger",
+      "sublabel": "both sides",
+      "pos": [
+        40,
+        360
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "b2",
+      "type": "backend",
+      "label": "Normal heat",
+      "sublabel": "at these flows",
+      "pos": [
+        290,
+        360
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "database",
+      "label": "Heat barrier",
+      "sublabel": "above 550 kW",
+      "pos": [
+        540,
+        360
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "f2",
+      "type": "security",
+      "label": "Layer",
+      "sublabel": "fault found",
+      "pos": [
+        1060,
+        360
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "external",
+      "label": "Tank level",
+      "sublabel": "temperature",
+      "pos": [
+        40,
+        490
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "b3",
+      "type": "backend",
+      "label": "Normal level",
+      "sublabel": "warm is higher",
+      "pos": [
+        290,
+        490
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "database",
+      "label": "Missing liters",
+      "sublabel": "after expansion",
+      "pos": [
+        540,
+        490
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "f3",
+      "type": "security",
+      "label": "Leak",
+      "sublabel": "fault found",
+      "pos": [
+        1060,
+        490
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "external",
+      "label": "Vibration",
+      "sublabel": "12,800 a second",
+      "pos": [
+        40,
+        620
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "b4",
+      "type": "backend",
+      "label": "Envelope",
+      "sublabel": "knock, not hum",
+      "pos": [
+        290,
+        620
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "database",
+      "label": "149 Hz",
+      "sublabel": "bearing's rate",
+      "pos": [
+        540,
+        620
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "f4",
+      "type": "security",
+      "label": "Bearing",
+      "sublabel": "fault found",
+      "pos": [
+        1060,
+        620
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "sum",
+      "type": "cloud",
+      "label": "CUSUM",
+      "sublabel": "adds small shifts",
+      "pos": [
+        800,
+        100
+      ],
+      "size": [
+        150,
+        582
+      ]
+    }
+  ],
+  "boundaries": [],
+  "connections": [
+    {
+      "from": "a0",
+      "to": "b0"
+    },
+    {
+      "from": "b0",
+      "to": "c0",
+      "variant": "emphasis"
+    },
+    {
+      "from": "c0",
+      "to": "sum",
+      "variant": "emphasis"
+    },
+    {
+      "from": "sum",
+      "to": "f0",
+      "variant": "security"
+    },
+    {
+      "from": "a1",
+      "to": "b1"
+    },
+    {
+      "from": "b1",
+      "to": "c1",
+      "variant": "emphasis"
+    },
+    {
+      "from": "c1",
+      "to": "sum",
+      "variant": "emphasis"
+    },
+    {
+      "from": "sum",
+      "to": "f1",
+      "variant": "security"
+    },
+    {
+      "from": "a2",
+      "to": "b2"
+    },
+    {
+      "from": "b2",
+      "to": "c2",
+      "variant": "emphasis"
+    },
+    {
+      "from": "c2",
+      "to": "sum",
+      "variant": "emphasis"
+    },
+    {
+      "from": "sum",
+      "to": "f2",
+      "variant": "security"
+    },
+    {
+      "from": "a3",
+      "to": "b3"
+    },
+    {
+      "from": "b3",
+      "to": "c3",
+      "variant": "emphasis"
+    },
+    {
+      "from": "c3",
+      "to": "sum",
+      "variant": "emphasis"
+    },
+    {
+      "from": "sum",
+      "to": "f3",
+      "variant": "security"
+    },
+    {
+      "from": "a4",
+      "to": "b4"
+    },
+    {
+      "from": "b4",
+      "to": "c4",
+      "variant": "emphasis"
+    },
+    {
+      "from": "c4",
+      "to": "sum",
+      "variant": "emphasis"
+    },
+    {
+      "from": "sum",
+      "to": "f4",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Take away the known",
+      "items": [
+        "Load, weather and jobs always change",
+        "Each path removes what they explain",
+        "The rest should stay near zero"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Add up the rest",
+      "items": [
+        "One small shift may be chance",
+        "Many in one direction are not",
+        "Limits set for few false alarms"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Name the fault",
+      "items": [
+        "Each fault moves its own value",
+        "So the alarm says what to repair",
+        "A stopped pump is seen at once"
+      ]
+    }
+  ]
+}

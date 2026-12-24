@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "The hub on AWS",
+    "output": "docs/interactive/deploy-aws.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "sites",
+      "type": "external",
+      "label": "Gateways",
+      "sublabel": "one per site",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "entry",
+      "type": "security",
+      "label": "Load balancer",
+      "sublabel": "sites' addresses",
+      "pos": [
+        340,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "hub",
+      "type": "backend",
+      "label": "Hub on Fargate",
+      "sublabel": "2 tasks",
+      "pos": [
+        640,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "RDS PostgreSQL",
+      "sublabel": "two zones",
+      "pos": [
+        960,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "secrets",
+      "type": "security",
+      "label": "Secrets Manager",
+      "sublabel": "at the start",
+      "pos": [
+        340,
+        340
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "logs",
+      "type": "cloud",
+      "label": "CloudWatch",
+      "sublabel": "lines to numbers",
+      "pos": [
+        640,
+        340
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "alarms",
+      "type": "cloud",
+      "label": "4 alarms",
+      "sublabel": "silence is bad",
+      "pos": [
+        960,
+        340
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "team",
+      "type": "frontend",
+      "label": "Operations",
+      "sublabel": "all sites",
+      "pos": [
+        1260,
+        340
+      ],
+      "size": [
+        150,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "AWS account, one region",
+      "wraps": [
+        "entry",
+        "hub",
+        "db",
+        "secrets",
+        "logs",
+        "alarms"
+      ],
+      "pad": 40
+    },
+    {
+      "kind": "security-group",
+      "label": "Private subnets",
+      "wraps": [
+        "entry",
+        "hub",
+        "db"
+      ],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    {
+      "from": "sites",
+      "to": "entry",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "from": "entry",
+      "to": "hub",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hub",
+      "to": "db",
+      "label": "TLS",
+      "variant": "emphasis"
+    },
+    {
+      "from": "secrets",
+      "to": "hub",
+      "label": "3 secrets",
+      "variant": "security",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "from": "hub",
+      "to": "logs",
+      "label": "events",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "logs",
+      "to": "alarms"
+    },
+    {
+      "from": "alarms",
+      "to": "team",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Four alarms",
+      "items": [
+        "A site reports a fault",
+        "A site has gone silent",
+        "The hub or its database is in trouble"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "The image",
+      "items": [
+        "Elastic Container Registry",
+        "Pinned by digest",
+        "The same one that passed the drill"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Status",
+      "items": [
+        "Checked with terraform validate and test",
+        "Not deployed to a live account yet",
+        "The hub gets three secrets, no more"
+      ]
+    }
+  ]
+}

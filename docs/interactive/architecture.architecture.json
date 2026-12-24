@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Undertone: from a pump to the operations team",
+    "output": "docs/interactive/architecture.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "loop",
+      "type": "external",
+      "label": "Cooling loop",
+      "sublabel": "Modbus TCP",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "water",
+      "type": "external",
+      "label": "Building water",
+      "sublabel": "BACnet/IP",
+      "pos": [
+        40,
+        210
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "drives",
+      "type": "external",
+      "label": "Pump drives",
+      "sublabel": "OPC UA",
+      "pos": [
+        40,
+        320
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "racks",
+      "type": "external",
+      "label": "Racks",
+      "sublabel": "Redfish",
+      "pos": [
+        40,
+        430
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "mic",
+      "type": "external",
+      "label": "Vibration",
+      "sublabel": "raw values",
+      "pos": [
+        40,
+        540
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "read",
+      "type": "backend",
+      "label": "Reader",
+      "sublabel": "never writes",
+      "pos": [
+        360,
+        265
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "listen",
+      "type": "backend",
+      "label": "Listener",
+      "sublabel": "one number",
+      "pos": [
+        360,
+        540
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "screen",
+      "type": "frontend",
+      "label": "Site screen",
+      "sublabel": "needs no cloud",
+      "pos": [
+        640,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "find",
+      "type": "security",
+      "label": "Fault finder",
+      "sublabel": "knows normal",
+      "pos": [
+        640,
+        265
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "disk",
+      "type": "database",
+      "label": "Outbox",
+      "sublabel": "on disk",
+      "pos": [
+        640,
+        540
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "team",
+      "type": "frontend",
+      "label": "Operations",
+      "sublabel": "all sites",
+      "pos": [
+        1010,
+        100
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "each one once",
+      "pos": [
+        1010,
+        320
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "traces",
+      "type": "cloud",
+      "label": "Traces",
+      "sublabel": "OpenTelemetry",
+      "pos": [
+        1220,
+        320
+      ],
+      "size": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": "hub",
+      "type": "backend",
+      "label": "Hub",
+      "sublabel": "two copies",
+      "pos": [
+        1010,
+        540
+      ],
+      "size": [
+        150,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Plant network",
+      "wraps": [
+        "loop",
+        "water",
+        "drives",
+        "racks",
+        "mic"
+      ],
+      "pad": 24
+    },
+    {
+      "kind": "region",
+      "label": "Gateway",
+      "wraps": [
+        "read",
+        "listen",
+        "screen",
+        "find",
+        "disk"
+      ],
+      "pad": 24
+    },
+    {
+      "kind": "region",
+      "label": "Cloud",
+      "wraps": [
+        "team",
+        "db",
+        "hub",
+        "traces"
+      ],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "from": "loop",
+      "to": "read"
+    },
+    {
+      "from": "water",
+      "to": "read"
+    },
+    {
+      "from": "drives",
+      "to": "read"
+    },
+    {
+      "from": "racks",
+      "to": "read"
+    },
+    {
+      "from": "mic",
+      "to": "listen"
+    },
+    {
+      "from": "read",
+      "to": "find",
+      "variant": "emphasis"
+    },
+    {
+      "from": "listen",
+      "to": "find",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "from": "find",
+      "to": "screen",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "variant": "security"
+    },
+    {
+      "from": "find",
+      "to": "disk",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "emphasis"
+    },
+    {
+      "from": "disk",
+      "to": "hub",
+      "label": "HTTPS, signed",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hub",
+      "to": "db",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hub",
+      "to": "traces",
+      "fromSide": "right",
+      "toSide": "bottom"
+    },
+    {
+      "from": "db",
+      "to": "team",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Found in the building",
+      "items": [
+        "The cloud only collects",
+        "A cut link stops nothing at the site",
+        "The screen is on the site's network"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Nothing lost",
+      "items": [
+        "Written to disk before it is sent",
+        "Alarms leave first",
+        "Sent twice is kept once"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "One way",
+      "items": [
+        "The site opens every connection",
+        "The gateway never writes to the plant",
+        "Each site has its own key"
+      ]
+    }
+  ]
+}

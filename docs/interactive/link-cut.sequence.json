@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "The link is cut, and just then a leak begins",
+    "output": "docs/interactive/link-cut.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1080,
+      650
+    ],
+    "column_fit": "spread"
+  },
+  "participants": [
+    {
+      "id": "plant",
+      "type": "external",
+      "label": "Plant",
+      "sublabel": "keeps running"
+    },
+    {
+      "id": "edge",
+      "type": "backend",
+      "label": "Gateway",
+      "sublabel": "at the site"
+    },
+    {
+      "id": "disk",
+      "type": "database",
+      "label": "Outbox",
+      "sublabel": "on disk"
+    },
+    {
+      "id": "hub",
+      "type": "backend",
+      "label": "Hub",
+      "sublabel": "in the cloud"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "each one once"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 296,
+      "label": "Connected"
+    },
+    {
+      "from": 302,
+      "to": 380,
+      "label": "Link cut"
+    },
+    {
+      "from": 386,
+      "to": 546,
+      "label": "Link back"
+    }
+  ],
+  "messages": [
+    {
+      "from": "edge",
+      "to": "plant",
+      "y": 170,
+      "label": "1 read, each second",
+      "variant": "default"
+    },
+    {
+      "from": "edge",
+      "to": "disk",
+      "y": 198,
+      "label": "2 write first",
+      "variant": "emphasis"
+    },
+    {
+      "from": "edge",
+      "to": "hub",
+      "y": 226,
+      "label": "3 send, signed",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hub",
+      "to": "db",
+      "y": 254,
+      "label": "4 store",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hub",
+      "to": "edge",
+      "y": 282,
+      "label": "5 stored, so delete it",
+      "variant": "return"
+    },
+    {
+      "from": "edge",
+      "to": "plant",
+      "y": 320,
+      "label": "6 read: the tank sinks",
+      "variant": "default"
+    },
+    {
+      "from": "edge",
+      "to": "disk",
+      "y": 352,
+      "label": "7 alarm: leak",
+      "variant": "security"
+    },
+    {
+      "from": "edge",
+      "to": "hub",
+      "y": 400,
+      "label": "8 alarm first, with its real time",
+      "variant": "security"
+    },
+    {
+      "from": "hub",
+      "to": "db",
+      "y": 428,
+      "label": "9 store",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hub",
+      "to": "edge",
+      "y": 456,
+      "label": "10 stored",
+      "variant": "return"
+    },
+    {
+      "from": "edge",
+      "to": "hub",
+      "y": 484,
+      "label": "11 again: the answer got lost",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hub",
+      "to": "db",
+      "y": 512,
+      "label": "12 seen before",
+      "variant": "default"
+    },
+    {
+      "from": "hub",
+      "to": "edge",
+      "y": 540,
+      "label": "13 stored",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "The site goes on",
+      "items": [
+        "The leak is found without the cloud",
+        "The alarm is on the site's screen",
+        "The plant never needs the gateway"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Killed in between",
+      "items": [
+        "It starts with all unsent messages",
+        "It still knows what normal is",
+        "Tried in every drill"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Counted afterwards",
+      "items": [
+        "Every number arrived",
+        "None was kept twice",
+        "A lost answer does no harm"
+      ]
+    }
+  ]
+}

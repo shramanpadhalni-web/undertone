@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "One image, from commit to production",
+    "output": "docs/interactive/release.html",
+    "locale": "en",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "On the way"
+    },
+    {
+      "id": "terminal",
+      "label": "Not in use"
+    }
+  ],
+  "states": [
+    {
+      "id": "check",
+      "type": "start",
+      "label": "Checks",
+      "sublabel": "ten, with drill",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "signed",
+      "type": "waiting",
+      "label": "Signed",
+      "sublabel": "with evidence",
+      "lane": "main",
+      "col": 1,
+      "step": "02"
+    },
+    {
+      "id": "yes",
+      "type": "waiting",
+      "label": "Approved",
+      "sublabel": "second person",
+      "lane": "main",
+      "col": 2,
+      "step": "03"
+    },
+    {
+      "id": "live",
+      "type": "success",
+      "label": "Production",
+      "sublabel": "message arrived",
+      "lane": "main",
+      "col": 4,
+      "step": "04"
+    },
+    {
+      "id": "no",
+      "type": "failure",
+      "label": "Stopped",
+      "sublabel": "with the reason",
+      "lane": "terminal",
+      "col": 0
+    },
+    {
+      "id": "back",
+      "type": "failure",
+      "label": "Taken back",
+      "sublabel": "by itself",
+      "lane": "terminal",
+      "col": 2
+    }
+  ],
+  "transitions": [
+    {
+      "from": "check",
+      "to": "signed",
+      "variant": "emphasis"
+    },
+    {
+      "from": "signed",
+      "to": "yes",
+      "variant": "emphasis"
+    },
+    {
+      "from": "yes",
+      "to": "live",
+      "label": "it works",
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "no",
+      "label": "one is red",
+      "variant": "security"
+    },
+    {
+      "from": "yes",
+      "to": "back",
+      "label": "no message",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Built once",
+      "items": [
+        "The tested image is the one that runs",
+        "It is named by its digest",
+        "The evidence is signed with it"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Two people",
+      "items": [
+        "The author cannot approve",
+        "The approval has its own key",
+        "Production checks both"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "A way back",
+      "items": [
+        "Healthy is not enough",
+        "A message must come through",
+        "If not, the old version returns"
+      ]
+    }
+  ]
+}
