@@ -4,7 +4,7 @@
 
 [![Rack 3 is slowly blocked, and found](docs/media/demo.gif)](docs/media/demo.mp4)
 
-**[Try it in your browser](https://shramanpadhalni-web.github.io/undertone/docs/demo/)**, nothing to install · [Watch the walkthrough, 5 minutes with chapters](docs/media/demo.mp4) · [Architecture](docs/architecture.md) · [The signal processing](docs/signals.md) · [How it was measured](docs/evaluation.md) · [When things break](docs/operations.md) · [AWS, Azure and Google Cloud](docs/cloud.md) · [Security](docs/security.md)
+**[Try it in your browser](https://shramanpadhalni-web.github.io/undertone/docs/demo/)**, nothing to install · [Watch the walkthrough, 5 minutes with chapters](docs/media/demo.mp4) · [Architecture](docs/architecture.md) · [The signal processing](docs/signals.md) · [How it was measured](docs/evaluation.md) · [Tests and load](docs/testing.md) · [Decisions](docs/decisions.md) · [Risks](docs/risks.md) · [When things break](docs/operations.md) · [AWS, Azure and Google Cloud](docs/cloud.md) · [Security](docs/security.md)
 
 > The plant is simulated. That is why I can break anything in it, and why I know the right answer every time. It has not met a real pump yet.
 
@@ -29,19 +29,19 @@ It does this with physics and signal processing. There is no language model in i
 
 ## Results
 
-Each fault was tried 100 times on new simulated plants, with random size, start and speed. The limits were set with the same care on the same 200 healthy days.
+Each fault was tried 100 times on new simulated plants, with random size, start and speed. The limits were set with the same care on the same 1,000 healthy days.
 
 | Fault | Undertone: half found within | 9 of 10 found within | Limits: found at all | Limits: half found within |
 |---|---|---|---|---|
-| Blocked rack | **37 min** | 72 min | 98 of 100 | 105 min |
-| Wrong thermometer | **36 min** | 60 min | 52 of 100 | 457 min |
-| Filter filling up | **10 min** | 22 min | 100 of 100 | 34 min |
-| Layer in the heat exchanger | **67 min** | 136 min | 1 of 100 | never |
-| Leak | **2.4 min** | 7.7 min | 100 of 100 | 8.6 min |
-| Worn pump bearing | **84 min** | 173 min | 37 of 100 | never |
-| Pump stopped | seconds | seconds | 100 of 100 | seconds |
+| Blocked rack | **43 min** | 82 min | 98 of 100 | 104 min |
+| Wrong thermometer | **80 min** | 115 min | 54 of 100 | 377 min |
+| Filter filling up | **9 min** | 19 min | 100 of 100 | 89 min |
+| Layer in the heat exchanger | **67 min** | 146 min | 0 of 100 | never |
+| Leak | **2.4 min** | 6.6 min | 100 of 100 | 18 min |
+| Worn pump bearing | **84 min** | 182 min | 36 of 100 | never |
+| Pump stopped | seconds | seconds | 99 of 100 | seconds |
 
-All 700 faults were found, and all 700 got the right name and the right place. On 200 new healthy days there was one false alarm. The limits had none. [What these numbers can and can't tell you](docs/evaluation.md)
+All 700 faults were found, and all 700 got the right name and the right place. Then 100 new healthy plants ran for ten days each. **In these 1,000 days there was no false alarm**, neither from Undertone nor from the limits. [What these numbers can and can't tell you](docs/evaluation.md)
 
 ## How it finds a fault
 
@@ -53,6 +53,7 @@ Interactive version: [docs/interactive/signals.html](https://shramanpadhalni-web
 2. **Take away what is explained.** Load and weather cancel out. In a healthy plant, the rest stays the same.
 3. **Add up the evidence.** One odd value means nothing. A small shift that stays means a lot.
 4. **Name it.** Each fault moves its own value, so the alarm says which part it is.
+5. **Grow old with the plant.** Filters fill up and every loop loses a little liquid. What counts as normal may follow that, but not faster than a plant ages, so a real fault can't hide in it. When enough has added up, it asks for a visit.
 
 Behind that are a Kalman filter for each rack, envelope analysis for the bearings and a cumulative sum test for the evidence. [The math, step by step](docs/signals.md)
 
@@ -114,7 +115,7 @@ Ten checks run at the same time, in about 90 seconds. The image is signed, a sec
 
 **Does it replace the alarm limits?** No. Limits are simple and they work when all else fails. Keep them.
 
-**How big can it get?** One hub with half a processor took about 870 uploads a second on my computer, and none failed. A site sends one every ten seconds, so that is room for thousands of sites. The database was on the same machine, and one that is farther away lowers the number.
+**How big can it get?** One hub with half a processor took about 870 uploads a second on my computer, and none failed. A site sends one every ten seconds, so speed is not what ends first. The database was on the same machine, and one that is farther away lowers the number. What ends first is something else: the keys of all sites are one setting of the hub today, and clouds limit its size. That is enough for about 1,500 sites on AWS and Google Cloud and about 600 on Azure. [More about the load](docs/testing.md)
 
 ## Status
 
@@ -124,7 +125,8 @@ Ten checks run at the same time, in about 90 seconds. The image is signed, a sec
 
 - No real pump, controller or building has met it. Three independent programs read Modbus, BACnet and OPC UA from the simulated plant and got the same values.
 - The cloud setups have not run in a live account.
-- Only one fault at a time was measured.
+- Two faults at once were only tried in four combinations.
+- How fast a plant may age is my own estimate. A real one needs its own numbers.
 - The first two hours have to be healthy, because that is when it learns what normal is.
 - No outside person has attacked it.
 

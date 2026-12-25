@@ -61,16 +61,31 @@ S_t = \max\left(0,\; S_{t-1} + \frac{\delta}{\sigma^2}\left(x_t - \frac{\delta}{
 
 Values that look normal pull $`S`$ down, and shifted values push it up. In textbook conditions, $`S`$ is the logarithm of how much better "it has changed" explains the data than "it hasn't", counted from the best starting point.
 
-**Where the textbook stops.** The formula assumes that one reading knows nothing of the one before. Real meters wander for hours, so their errors stick together, and the textbook threshold would raise false alarms all the time. So I measured the thresholds: 200 healthy days, the highest evidence seen in them, plus a quarter, and never below 12. For the filter that gives 22. For the flow of the racks, where the meters wander most, it gives 1,270. A formula alone would have been off by far.
+**Where the textbook stops.** The formula assumes that one reading knows nothing of the one before. Real meters wander for hours, so their errors stick together, and the textbook threshold would raise false alarms all the time. So I measured the thresholds: 100 healthy plants for ten days each, the highest evidence seen in them, plus a quarter, and never below 12. For the filter that gives 16. For the flow of the racks, where the meters wander most, it gives 2,120. A formula alone would have been off by far.
 
-## 5. Wrong readings
+## 5. A plant gets older
+
+A healthy filter fills up by as much as 1.5% a day in the simulator, and a loop loses up to 0.3 liters. If normal stays what it was on the first day, the evidence of that adds up too. My first version did exactly that: it looked good on first days, and within three days 38 of 40 healthy plants had an alarm.
+
+Now normal follows what is seen, with two limits for each value: how far it may move in a day, and how far altogether.
+
+```math
+\mu \leftarrow \mu + \mathrm{clamp}\left(\frac{\Delta t}{6\,\mathrm{h}}\,(x_t - \mu),\ \pm\, a\,\Delta t\right)
+```
+
+- **In a day:** for the tank, $`a`$ is 1.3 mm. The smallest leak in the measurement moves the level by 140 mm a day. So a fault can't hide.
+- **Altogether:** when the tank is 20 mm lower, about 6 liters, Undertone asks for a visit. So slow wear isn't swallowed either.
+
+I ran 40 healthy plants for a month without a visit. After ten days, none had an alarm. After thirty, 28 asked for a visit, and they were right. Three raised a false alarm.
+
+## 6. Wrong readings
 
 Meters answer nonsense now and then. Before anything is judged, ten seconds are put together, and only the middle half of the values counts. A value that no thermometer can show is ignored, and the last good one is used for flow and power.
 
-## 6. Two thermometers make a flow meter
+## 7. Two thermometers make a flow meter
 
 This one is in the lab of the demo, not in the detection. Each change in temperature travels with the coolant and passes two thermometers, one after the other. Slide one curve over the other until they fit (cross-correlation), and you have the travel time $`\tau`$. The volume of the pipe $`V`$ is known, so the flow is $`V/\tau`$. In the demo, that gives 24.4 liters per second where 24.0 is right.
 
-## 7. How often to read
+## 8. How often to read
 
 When an AI job saves its model, the power of its racks drops for 45 seconds. Many building systems store a value every few minutes. In the lab you can see that one reading every ten minutes catches 1 of 10 of these drops. Worse, something that repeats faster than half your reading rate can come back as a slow wave that was never there. So the reading rate has to follow the fastest thing you need to see, not the size of the disk.

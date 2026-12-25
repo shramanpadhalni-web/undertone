@@ -50,4 +50,4 @@ The hub runs on Cloud Run and only takes traffic from your network. Cloud SQL ha
 
 ## How much is needed
 
-One hub with half a processor and 1 GB of memory took about 870 uploads a second on my computer. None failed, and 99 of 100 were answered within 47 ms. A site sends one every ten seconds, so the arithmetic says more than 8,000 sites. The database ran on the same machine, so expect less in a cloud. Two copies run because one can fail, not because the load needs it.
+One hub with half a processor and 1 GB of memory took about 870 uploads a second on my computer. None failed, and 99 of 100 were answered within 47 ms. A site sends one every ten seconds, so speed is not what ends first. What ends first is something else: the keys of all sites are one setting of the hub today, and clouds limit its size. That is enough for about 1,500 sites on AWS and Google Cloud and about 600 on Azure. More sites need the keys in a table. The database ran on the same machine, so expect less in a cloud. Two copies run because one can fail, not because the load needs it.
