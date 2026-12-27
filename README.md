@@ -4,7 +4,7 @@
 
 [![Rack 3 is slowly blocked, and found](docs/media/demo.gif)](docs/media/demo.mp4)
 
-**[Try it in your browser](https://shramanpadhalni-web.github.io/undertone/docs/demo/)**, nothing to install · [Watch the walkthrough, 5 minutes with chapters](docs/media/demo.mp4) · [Architecture](docs/architecture.md) · [The signal processing](docs/signals.md) · [How it was measured](docs/evaluation.md) · [Tests and load](docs/testing.md) · [Decisions](docs/decisions.md) · [Risks](docs/risks.md) · [When things break](docs/operations.md) · [AWS, Azure and Google Cloud](docs/cloud.md) · [Security](docs/security.md)
+**[Try it in your browser](https://shramanpadhalni-web.github.io/undertone/docs/demo/)**, nothing to install · [Watch the walkthrough, 5 minutes with chapters](docs/media/demo.mp4) · [Architecture](docs/architecture.md) · [The signal processing](docs/signals.md) · [How it was measured](docs/evaluation.md) · [Tests and load](docs/testing.md) · [Decisions](docs/decisions.md) · [Risks](docs/risks.md) · [When things break](docs/operations.md) · [AWS, Azure and Google Cloud](docs/cloud.md) · [Security](docs/security.md) · [Why Rust](#why-rust)
 
 > The plant is simulated. That is why I can break anything in it, and why I know the right answer every time. It has not met a real pump yet.
 
@@ -106,6 +106,21 @@ Ten checks run at the same time, in about 90 seconds. The image is signed, a sec
 - **Signal lab:** turn up the wear of the bearing. The upper spectrum hardly moves, and the lower one gives it away.
 - **How it's deployed:** cut the link and watch what the site does.
 - **What's inside:** what a data center is made of, what is measured there and how each part fails.
+
+## Why Rust
+
+The gateway is real edge computing: it sits in the building, finds faults there, and works when the link to the cloud is cut. Nobody is next to it to restart anything.
+
+| Reason | What it means here |
+|---|---|
+| **Nothing around it** | One static file in an empty image, 12 MB to download. No interpreter, no shell and no packages that somebody has to patch in a hundred buildings |
+| **It reads bytes from machines** | Modbus and BACnet are parsed by my own code. In C, a wrong length in a message can overwrite memory. In Rust it is an error that gets handled |
+| **One detection, two places** | The same code runs in the gateway and, as WebAssembly, in [your browser](https://shramanpadhalni-web.github.io/undertone/docs/demo/). There is no second version that could behave differently |
+| **Steady for months** | No garbage collector, and memory is freed at a known place |
+
+**Speed is not the reason.** 12,800 vibration values a second are little for any language, and I haven't measured it against Python. **Python** does the checks and scripts, where nothing has to run at a site.
+
+**The price:** Rust takes longer to write, and fewer people in building technology know it.
 
 ## Questions
 
