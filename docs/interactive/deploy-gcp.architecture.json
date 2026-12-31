@@ -96,7 +96,7 @@
     {
       "id": "alarms",
       "type": "cloud",
-      "label": "4 alerts",
+      "label": "5 alerts",
       "sublabel": "Cloud Monitoring",
       "pos": [
         960,
@@ -193,11 +193,12 @@
   "cards": [
     {
       "dot": "cyan",
-      "title": "Four alarms",
+      "title": "Five alarms",
       "items": [
         "A site reports a fault",
         "A site has gone silent",
-        "The hub or its database is in trouble"
+        "The hub or its database is in trouble",
+        "Many calls are refused"
       ]
     },
     {

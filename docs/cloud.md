@@ -7,7 +7,7 @@
 | Hub | ECS Fargate, 2 tasks | Container Apps, 2 to 4 | Cloud Run, 2 to 4 |
 | Database | RDS for PostgreSQL, two zones | PostgreSQL Flexible Server, two zones | Cloud SQL, two zones |
 | Keys | Secrets Manager | Key Vault | Secret Manager |
-| Logs and alarms | CloudWatch, 4 alarms | Azure Monitor, 4 alerts | Cloud Monitoring, 4 alerts |
+| Logs and alarms | CloudWatch, 5 alarms | Azure Monitor, 5 alerts | Cloud Monitoring, 5 alerts |
 | Who gets in | the address ranges of the sites | the address ranges of the sites | the private network. Over the internet it needs Cloud Armor in front |
 
 The part at the site is the same for all three.
@@ -30,7 +30,7 @@ The hub also checks the certificate and the name of the database, so it can't be
 
 Interactive version: [docs/interactive/deploy-aws.html](https://shramanpadhalni-web.github.io/undertone/docs/interactive/deploy-aws.html)
 
-**Follow one message.** It comes from a site over VPN to the internal load balancer, which only lets the address ranges of the sites in. One of two Fargate tasks checks the signature and writes to RDS. Only then the site gets its answer and deletes its copy. The task itself has no rights in the account. A separate role starts it and reads its three secrets. The log lines become numbers in CloudWatch, and four alarms watch them.
+**Follow one message.** It comes from a site over VPN to the internal load balancer, which only lets the address ranges of the sites in. One of two Fargate tasks checks the signature and writes to RDS. Only then the site gets its answer and deletes its copy. The task itself has no rights in the account. A separate role starts it and reads its three secrets. The log lines become numbers in CloudWatch, and five alarms watch them.
 
 ## Azure
 

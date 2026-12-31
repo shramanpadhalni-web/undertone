@@ -10,4 +10,5 @@
 | what is weak, and what would break first | [Risks](risks.md) |
 | what happens when things break | [When things break](operations.md) |
 | who can touch what | [Security](security.md) |
+| how it compares with OWASP and other standards | [Standards](standards.md) |
 | how it runs on AWS, Azure and Google Cloud | [Cloud](cloud.md) |

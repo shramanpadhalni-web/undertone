@@ -4,7 +4,7 @@
 
 [![Rack 3 is slowly blocked, and found](docs/media/demo.gif)](docs/media/demo.mp4)
 
-**[Try it in your browser](https://shramanpadhalni-web.github.io/undertone/docs/demo/)**, nothing to install · [Watch the walkthrough, 5 minutes with chapters](docs/media/demo.mp4) · [Architecture](docs/architecture.md) · [The signal processing](docs/signals.md) · [How it was measured](docs/evaluation.md) · [Tests and load](docs/testing.md) · [Decisions](docs/decisions.md) · [Risks](docs/risks.md) · [When things break](docs/operations.md) · [AWS, Azure and Google Cloud](docs/cloud.md) · [Security](docs/security.md) · [Why Rust](#why-rust)
+**[Try it in your browser](https://shramanpadhalni-web.github.io/undertone/docs/demo/)**, nothing to install · [Watch the walkthrough, 5 minutes with chapters](docs/media/demo.mp4) · [Architecture](docs/architecture.md) · [The signal processing](docs/signals.md) · [How it was measured](docs/evaluation.md) · [Tests and load](docs/testing.md) · [Decisions](docs/decisions.md) · [Risks](docs/risks.md) · [When things break](docs/operations.md) · [AWS, Azure and Google Cloud](docs/cloud.md) · [Security](docs/security.md) · [Compared with OWASP](docs/standards.md) · [Why Rust](#why-rust)
 
 > The plant is simulated. That is why I can break anything in it, and why I know the right answer every time. It has not met a real pump yet.
 
@@ -96,6 +96,18 @@ Then I counted: **1,334 messages sent, 1,334 arrived, none twice.** This runs be
 Interactive version: [docs/interactive/release.html](https://shramanpadhalni-web.github.io/undertone/docs/interactive/release.html)
 
 Ten checks run at the same time, in about 90 seconds. The image is signed, a second person approves it with another key, and only then it goes to production. There, a real message has to come through from the plant to the database. If it doesn't, the version before comes back by itself. I tried an unsigned image, an unapproved one, an author approving their own change and a version that doesn't work. All four were stopped.
+
+## Security
+
+A computer next to real pumps must not become the way to them. The gateway can't write to the plant, and the cloud has no way into a building. I compared Undertone line by line with the **OWASP OT Top 10**, the list for systems that move real machines, and with OWASP's lists for web applications and for APIs. Of the 10 OT risks 2 are held, 7 partly, and one is a matter of people.
+
+What I found and changed:
+
+- **"Stored" has to be signed.** The gateway deletes an alarm only after the real hub says so.
+- **Silence is always noticed,** also if a broken device keeps talking and holds up the reader.
+- **One stolen key stays one stolen key.** It can't fill the database or slow down the other sites.
+
+It is my own comparison, not a certificate. [All ten risks, what is only partly solved, and what I changed](docs/standards.md)
 
 ## Try it
 

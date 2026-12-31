@@ -4,12 +4,12 @@
 
 | Level | Tests | What it proves |
 |---|---|---|
-| Unit | 30 | formulas, the outbox, signatures, clocks, ageing |
-| Integration | 14 | protocols over real sockets, the hub with PostgreSQL, whole simulated days |
+| Unit | 32 | formulas, the outbox, signatures, clocks, ageing |
+| Integration | 24 | protocols over real sockets, the hub with PostgreSQL, whole simulated days |
 | System | 8 | the finished image from outside: start, stop, refuse, a frozen database |
 | Failure drill | 1 run | cut the link, kill everything once, count what is missing. [What happened](operations.md) |
 | Other people's programs | 3 | pymodbus, bacpypes3 and asyncua read the same values from the simulated plant |
-| Cloud setups | 7 | the rules of the three setups |
+| Cloud setups | 12 | the rules of the three setups |
 | Load | 3 profiles | time, errors, and that no message is lost |
 
 All of them run before every release, side by side, in about two minutes. How well it finds faults is measured [on its own](evaluation.md).

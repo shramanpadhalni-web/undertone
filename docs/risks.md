@@ -8,7 +8,7 @@ What I would tell a customer before the first pilot, sorted by how much they mat
 
 **3. The first two hours have to be healthy.** What is broken then becomes normal.
 
-**4. The keys of all sites are one setting.** Clouds limit how large it may be. That is enough for about 1,500 sites on AWS and Google Cloud, and about 600 on Azure. A new key needs a restart. The next step is a table of keys, or certificates.
+**4. The keys of all sites are one setting.** Clouds limit how large it may be. That is enough for about 1,500 sites on AWS and Google Cloud, and about 600 on Azure. A new key needs a restart, but no gap. The next step is a table of keys, or certificates.
 
 **5. One connection to the database.** Uploads and the page wait in the same line. If the database is farther away than in my test, each upload takes longer. The next step is a small pool.
 

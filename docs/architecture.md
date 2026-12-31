@@ -10,7 +10,7 @@ Interactive version: [docs/interactive/architecture.html](https://shramanpadhaln
 
 **2. Connections only go outwards.** The plant network has no way out. The gateway opens every connection to the hub, and the hub has no address, no key and no code to reach a site. Whoever takes over the hub still can't touch a pump.
 
-**3. Nothing counts as sent until it is stored.** The gateway deletes a message only after the hub has written it to the database.
+**3. Nothing counts as sent until it is stored.** The gateway deletes a message only after the hub has written it to the database and signed its answer.
 
 ## At the site
 
@@ -30,8 +30,8 @@ The gateway sends less than a fifth of the bytes it reads, and a check makes sur
 |---|---|---|
 | Cooling loop | Modbus TCP | My own code, for reading only. There is no function for writing in it |
 | Water of the building | BACnet/IP | My own code, for reading only. BACnet has no password and no encryption, so its network must be closed |
-| Pump drives | OPC UA | Encrypted and signed, with name and password. The certificate is remembered at the first visit, and a different one is refused later |
-| Racks | Redfish | JSON over HTTP |
+| Pump drives | OPC UA | Encrypted and signed, with name and password. The certificate is remembered at the first visit, or its fingerprint is given before. A different one is refused |
+| Racks | Redfish | JSON over HTTP, or HTTPS with an account |
 | Vibration | HTTP | Raw values |
 
 For OPC UA I use a library, and that library could write. So here the protection has to come from the drives: they give the gateway an account that may only read.
